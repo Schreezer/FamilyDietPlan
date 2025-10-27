@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "name": "family-diet-plans",
+  "builds": [
+    {
+      "src": "**/*",
+      "use": "@vercel/static"
+    }
+  ]
+}

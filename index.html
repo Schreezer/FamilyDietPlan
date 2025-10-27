@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Diet Plans - Week 2</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #dee2e6;
+            overflow-x: auto;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 1em;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .tab:hover {
+            background: #e9ecef;
+        }
+
+        .tab.active {
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+            background: white;
+        }
+
+        .content {
+            padding: 40px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .plan {
+            display: none;
+        }
+
+        .plan.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #667eea;
+            margin: 30px 0 15px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        h3 {
+            color: #764ba2;
+            margin: 20px 0 10px 0;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .critical {
+            background: #f8d7da;
+            padding: 15px;
+            border-left: 4px solid #dc3545;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .success {
+            background: #d4edda;
+            padding: 15px;
+            border-left: 4px solid #28a745;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin: 8px 0;
+        }
+
+        strong {
+            color: #764ba2;
+        }
+
+        code {
+            background: #f8f9fa;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .tab {
+                padding: 15px 10px;
+                font-size: 0.9em;
+            }
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🍎 Family Diet Plans</h1>
+            <p>Week 2 - Personalized Nutrition for Three Family Members</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showPlan('son')">
+                💪 Son (22yo) - Hypertrophy Cut
+            </button>
+            <button class="tab" onclick="showPlan('mother')">
+                🌸 Mother (46yo) - Health Optimization
+            </button>
+            <button class="tab" onclick="showPlan('father')">
+                ❤️ Father (50yo) - Heart Health
+            </button>
+        </div>
+
+        <div class="content">
+            <div id="son" class="plan active">
+                <div class="loading">Loading Son's Plan...</div>
+            </div>
+            <div id="mother" class="plan">
+                <div class="loading">Loading Mother's Plan...</div>
+            </div>
+            <div id="father" class="plan">
+                <div class="loading">Loading Father's Plan...</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script>
+        // Load and parse markdown files
+        async function loadPlan(person, filename) {
+            try {
+                const response = await fetch(filename);
+                const markdown = await response.text();
+                const html = marked.parse(markdown);
+                document.getElementById(person).innerHTML = html;
+
+                // Add styling classes to elements
+                document.querySelectorAll(`#${person} blockquote`).forEach(el => {
+                    if (el.textContent.includes('CRITICAL') || el.textContent.includes('⚠️')) {
+                        el.className = 'critical';
+                    } else if (el.textContent.includes('✅')) {
+                        el.className = 'success';
+                    } else {
+                        el.className = 'highlight';
+                    }
+                });
+            } catch (error) {
+                document.getElementById(person).innerHTML = `
+                    <div class="critical">
+                        <strong>Error loading plan:</strong> ${error.message}
+                    </div>
+                `;
+            }
+        }
+
+        // Load all plans
+        loadPlan('son', 'WEEK2_22YO_MALE_HYPERTROPHY_CUT.md');
+        loadPlan('mother', 'WEEK2_WOMAN_HEALTH_OPTIMIZATION.md');
+        loadPlan('father', 'WEEK2_MAN_HEART_HEALTH_WEIGHT_LOSS.md');
+
+        // Tab switching
+        function showPlan(plan) {
+            // Hide all plans
+            document.querySelectorAll('.plan').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+
+            // Show selected plan
+            document.getElementById(plan).classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
